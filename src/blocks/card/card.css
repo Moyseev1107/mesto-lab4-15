@@ -1,0 +1,27 @@
+@import url("./__description/card__description.css");
+@import url("./__image/card__image.css");
+@import url("./__like-button/card__like-button.css");
+@import url("./__like-button/_is-active/card__like-button_is-active.css");
+@import url("./__control/card__control.css");
+@import url("./__control-button/card__control-button.css");
+@import url("./__control-button/_type/card__control-button_type_delete.css");
+@import url("./__title/card__title.css");
+.card {
+  font-family: "Inter", Arial, sans-serif;
+
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.card__details {
+  min-width: 0;
+}
+.card__category {
+  margin: 3px 0 0;
+  color: #656565;
+  font-size: 13px;
+  line-height: 16px;
+}
+.card__like-button {
+  flex-shrink: 0;
+}

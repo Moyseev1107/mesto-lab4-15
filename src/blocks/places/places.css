@@ -1,0 +1,89 @@
+@import url(./__list/places__list.css);
+.places {
+  font-family: "Inter", Arial, sans-serif;
+  padding: 15px 0 36px;
+}
+@media screen and (max-width: 568px) {
+  .places {
+    padding: 15px 0 18px;
+  }
+}
+
+.places__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.places__title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  color: white;
+}
+.places__count {
+  color: #aaa;
+  font-size: 18px;
+  font-weight: 400;
+  margin-left: 4px;
+}
+.places__filter {
+  background: transparent;
+  border: 1px solid #929292;
+  border-radius: 2px;
+  min-height: 38px;
+  padding: 8px 14px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.places__filter::before {
+  content: "";
+  width: 17px;
+  height: 15px;
+  background: url("../../images/like-inactive.svg") center/contain no-repeat;
+  filter: invert(1);
+}
+.places__filter:hover {
+  border-color: white;
+}
+.places__filter[aria-pressed="true"] {
+  background-color: white;
+  border-color: white;
+  color: black;
+}
+.places__filter[aria-pressed="true"]::before {
+  background-image: url("../../images/like-active.svg");
+  filter: none;
+}
+.places__empty {
+  margin: 55px auto;
+  max-width: 420px;
+  line-height: 1.5;
+  text-align: center;
+  color: #ccc;
+}
+@media (max-width: 919px) {
+  .places__toolbar {
+    max-width: 581px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 620px) {
+  .places__toolbar {
+    max-width: 282px;
+  }
+  .places__filter {
+    width: 100%;
+  }
+}

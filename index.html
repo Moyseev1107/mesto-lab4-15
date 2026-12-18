@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Mesto Russia</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/pages/index.css" />
+  </head>
+  <body class="page">
+    <div class="page__content">
+      <header class="header page__section">
+        <img
+          src="./src/images/logo.svg"
+          alt="Mesto Russia"
+          class="logo header__logo"
+        />
+      </header>
+      <main class="content">
+        <section class="profile page__section">
+          <button
+            type="button"
+            class="profile__image"
+            aria-label="Обновить аватар"
+          ></button>
+          <div class="profile__info">
+            <h1 class="profile__title">Жак-Ив Кусто</h1>
+            <button
+              class="profile__edit-button"
+              aria-label="Редактировать профиль"
+              type="button"
+            ></button>
+            <p class="profile__description">Исследователь океана</p>
+          </div>
+          <button
+            class="profile__add-button"
+            aria-label="Добавить место"
+            type="button"
+          ></button>
+        </section>
+        <section class="places page__section" aria-label="Фотографии мест">
+          <div class="places__toolbar">
+            <h2 class="places__title">
+              Места <span class="places__count" aria-live="polite"></span>
+            </h2>
+            <button
+              type="button"
+              class="places__filter"
+              aria-pressed="false"
+              aria-controls="places-list"
+            >
+              Только избранные (с лайком)
+            </button>
+          </div>
+          <ul class="places__list" id="places-list"></ul>
+          <p class="places__empty" role="status" hidden></p>
+        </section>
+      </main>
+      <footer class="footer page__section">
+        <p class="footer__copyright">© 2026 Mesto Russia</p>
+      </footer>
+
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Редактировать профиль"
+        class="popup popup_type_edit"
+      >
+        <div class="popup__content">
+          <button
+            type="button"
+            class="popup__close"
+            aria-label="Закрыть"
+          ></button>
+          <h3 class="popup__title">Редактировать профиль</h3>
+          <form class="popup__form" novalidate name="edit-profile">
+            <label class="popup__label">
+              <input
+                type="text"
+                name="user-name"
+                id="user-name"
+                class="popup__input popup__input_type_name"
+                placeholder="Имя"
+                required
+                aria-label="Имя"
+                aria-describedby="user-name-error"
+                minlength="2"
+                maxlength="40"
+                pattern="^[a-zA-Zа-яА-ЯёЁ\s\-]+$"
+                data-error-message="Разрешены только латинские, кириллические буквы, знаки дефиса и пробелы"
+              />
+              <span
+                class="popup__error"
+                id="user-name-error"
+                aria-live="polite"
+              ></span>
+            </label>
+            <label class="popup__label">
+              <input
+                type="text"
+                name="user-description"
+                id="user-description"
+                class="popup__input popup__input_type_description"
+                placeholder="Занятие"
+                required
+                aria-label="Занятие"
+                aria-describedby="user-description-error"
+                minlength="2"
+                maxlength="200"
+              />
+              <span
+                class="popup__error"
+                id="user-description-error"
+                aria-live="polite"
+              ></span>
+            </label>
+            <button
+              type="submit"
+              class="button popup__button popup__button_disabled"
+              disabled
+            >
+              Сохранить
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Новое место"
+        class="popup popup_type_new-card"
+      >
+        <div class="popup__content">
+          <button
+            type="button"
+            class="popup__close"
+            aria-label="Закрыть"
+          ></button>
+          <h3 class="popup__title">Новое место</h3>
+          <form class="popup__form" novalidate name="new-place">
+            <label class="popup__label">
+              <input
+                type="text"
+                name="place-name"
+                id="place-name"
+                class="popup__input popup__input_type_card-name"
+                placeholder="Название"
+                required
+                aria-label="Название"
+                aria-describedby="place-name-error"
+                minlength="2"
+                maxlength="30"
+                pattern="^[a-zA-Zа-яА-ЯёЁ\s\-]+$"
+                data-error-message="Разрешены только латинские, кириллические буквы, знаки дефиса и пробелы"
+              />
+              <span
+                class="popup__error"
+                id="place-name-error"
+                aria-live="polite"
+              ></span>
+            </label>
+            <div class="popup__label">
+              <button
+                type="button"
+                class="popup__example"
+                aria-label="Вставить ссылку на местное фото"
+              >
+                Пример
+              </button>
+              <input
+                type="url"
+                name="place-link"
+                id="place-link"
+                class="popup__input popup__input_type_url"
+                placeholder="Ссылка на картинку"
+                required
+                aria-label="Ссылка на картинку"
+                aria-describedby="place-link-error"
+              />
+              <span
+                class="popup__error"
+                id="place-link-error"
+                aria-live="polite"
+              ></span>
+            </div>
+            <label class="popup__label">
+              <input
+                type="text"
+                name="place-category"
+                id="place-category"
+                class="popup__input popup__input_type_category"
+                placeholder="Категория места"
+                aria-label="Категория места"
+                aria-describedby="place-category-error"
+                list="categories"
+                autocomplete="off"
+                required
+                pattern="^(Природа|Город|Архитектура|Культура)$"
+                data-error-message="Природа, Город, Архитектура, Культура"
+              />
+              <span
+                class="popup__error"
+                id="place-category-error"
+                aria-live="polite"
+              ></span>
+            </label>
+            <datalist id="categories">
+              <option value="Природа"></option>
+              <option value="Город"></option>
+              <option value="Архитектура"></option>
+              <option value="Культура"></option>
+            </datalist>
+            <button
+              type="submit"
+              class="button popup__button popup__button_disabled"
+              disabled
+            >
+              Создать
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Просмотр фотографии"
+        class="popup popup_type_image"
+      >
+        <div class="popup__content popup__content_content_image">
+          <button
+            type="button"
+            class="popup__close"
+            aria-label="Закрыть"
+          ></button>
+          <img alt="" class="popup__image" />
+          <p class="popup__caption"></p>
+        </div>
+      </div>
+
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Обновить аватар"
+        class="popup popup_type_edit-avatar"
+      >
+        <div class="popup__content">
+          <button
+            type="button"
+            class="popup__close"
+            aria-label="Закрыть"
+          ></button>
+          <h3 class="popup__title">Обновить аватар</h3>
+          <form class="popup__form" novalidate name="edit-avatar">
+            <div class="popup__label">
+              <button
+                type="button"
+                class="popup__example"
+                aria-label="Вставить ссылку на местное фото"
+              >
+                Пример
+              </button>
+              <input
+                type="url"
+                name="user-avatar"
+                id="user-avatar"
+                class="popup__input popup__input_type_url"
+                placeholder="Ссылка на изображение"
+                required
+                aria-label="Ссылка на изображение"
+                aria-describedby="user-avatar-error"
+              />
+              <span
+                class="popup__error"
+                id="user-avatar-error"
+                aria-live="polite"
+              ></span>
+            </div>
+            <button
+              type="submit"
+              class="button popup__button popup__button_disabled"
+              disabled
+            >
+              Сохранить
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <template id="card-template">
+      <li class="places__item card">
+        <button class="card__preview" type="button">
+          <img class="card__image" alt="" />
+        </button>
+        <div class="card__control">
+          <button
+            type="button"
+            class="card__control-button card__control-button_type_delete"
+            aria-label="Удалить карточку"
+          ></button>
+        </div>
+        <div class="card__description">
+          <div class="card__details">
+            <h3 class="card__title"></h3>
+            <p class="card__category"></p>
+          </div>
+          <button
+            type="button"
+            class="card__like-button"
+            aria-label="Поставить лайк"
+            aria-pressed="false"
+          ></button>
+        </div>
+      </li>
+    </template>
+    <script type="module" src="./src/scripts/index.js"></script>
+  </body>
+</html>

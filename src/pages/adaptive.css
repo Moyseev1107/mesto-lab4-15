@@ -1,0 +1,117 @@
+[hidden] {
+  display: none !important;
+}
+.page_locked {
+  overflow: hidden;
+}
+.profile__image {
+  border: none;
+  padding: 0;
+  background-color: #272727;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.profile__add-button {
+  flex-shrink: 0;
+}
+.profile__description {
+  overflow-wrap: anywhere;
+  max-width: 430px;
+}
+.profile__info {
+  min-width: 0;
+  margin-right: 12px;
+}
+.profile__title {
+  min-width: 0;
+}
+.card__preview {
+  display: block;
+  width: 100%;
+  height: 282px;
+  background: #262626;
+  border: 0;
+  padding: 0;
+  color: white;
+}
+.card__preview_unavailable::after {
+  content: "Изображение недоступно";
+  font-size: 14px;
+}
+.card__control {
+  pointer-events: none;
+}
+.card__control-button {
+  pointer-events: auto;
+  filter: drop-shadow(0 1px 2px #0005);
+}
+.card__preview:focus-visible {
+  outline-offset: -4px;
+}
+.popup {
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 45px 0;
+}
+.popup__content {
+  margin-block: auto;
+  flex-shrink: 0;
+}
+.popup__image {
+  max-height: 75vh;
+  max-width: 75vw;
+}
+.popup__caption {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 568px) {
+  .popup__content:not(.popup__content_content_image) {
+    max-width: min(430px, calc(100% - 38px));
+    padding: 25px 20px;
+  }
+  .popup__title {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 480px) {
+  .profile__info {
+    margin-right: 0;
+  }
+  .profile__title {
+    max-width: calc(100% - 48px);
+  }
+  .page__section:not(.header) {
+    width: calc(100% - 38px);
+  }
+}
+@media (max-width: 319px) {
+  .places__list {
+    grid-template-columns: minmax(0, 282px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+@media (min-width: 860px) {
+  .profile__info {
+    grid-template-columns: minmax(0, max-content) auto;
+    max-width: min(520px, calc(100% - 330px));
+  }
+  .profile__title {
+    max-width: 460px;
+  }
+}
+.popup_type_image {
+  background-color: rgb(0 0 0 / 90%);
+}
+.popup__input:focus {
+  outline: none;
+  border-bottom-color: #555;
+}
+.popup__input_type_error:focus {
+  border-bottom-color: red;
+}

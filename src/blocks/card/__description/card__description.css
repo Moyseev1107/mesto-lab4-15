@@ -1,0 +1,9 @@
+.card__description {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 0 20px 0 21px;
+  min-height: 80px;
+  gap: 6px;
+}
